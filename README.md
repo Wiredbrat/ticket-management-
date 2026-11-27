@@ -48,7 +48,7 @@ A full-stack mini helpdesk where **users** raise and track support tickets and *
 | Database | MongoDB / MongoDB Atlas |
 | Email | Resend REST API (native `fetch`; no SMTP/Nodemailer) |
 | Testing | Jest, Supertest, `mongodb-memory-server` |
-| Deployment | Render (API), Vercel/Netlify/GitHub Pages (frontend), MongoDB Atlas (database) |
+| Deployment | Vercel Services (single project), or Render API + Vercel frontend, MongoDB Atlas |
 
 ---
 
@@ -81,6 +81,8 @@ A full-stack mini helpdesk where **users** raise and track support tickets and *
 │   ├── postman_collection.json
 │   ├── DATABASE_DESIGN.md
 │   └── DEPLOYMENT.md
+├── render.yaml             Render blueprint (alternative deployment)
+├── vercel.json             Vercel Services config (single-project deployment)
 └── README.md
 ```
 

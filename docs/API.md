@@ -6,6 +6,8 @@ Base URL:
 http://localhost:4000/api/v1
 ```
 
+For a single Vercel Services deployment, use the same-origin relative base URL `/api/v1`; Vercel forwards `/api/*` to the Express service.
+
 All responses use this envelope:
 
 ```json

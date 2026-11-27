@@ -1,24 +1,85 @@
 # Deployment guide
 
-This project is deployed as three independent pieces:
+The project can be deployed in two ways:
+
+1. **Single Vercel project (recommended here):** Vercel Services builds the React app and Express API from this one repository and serves both from one domain. See [Deploying on Vercel](#deploying-on-vercel-single-project).
+2. **Separate hosts:** React on Vercel/Netlify, Express on Render, MongoDB Atlas as the database. See [Deploying the backend on Render](#2-backend-on-render).
 
 ```text
-React frontend (Vercel / Netlify / static host)
-        |
-        | VITE_API_URL
-        v
-Express API (Render)
-        |
-        | MONGODB_URI
-        v
-MongoDB Atlas
+Vercel deployment
+├── /                -> React frontend service
+└── /api/v1/*        -> Express API service
+                          |
+                          v
+                     MongoDB Atlas
 ```
 
 > **Live frontend:** _pending deployment_  
 > **Live API health check:** _pending deployment_  
-> **API base URL:** `https://<render-service-name>.onrender.com/api/v1`
+> **API base URL:** _pending deployment_
 
 No credentials or secrets are stored in the repository. Set them in the hosting platform's environment-variable dashboard.
+
+---
+
+## Deploying on Vercel (single project)
+
+[`vercel.json`](../vercel.json) uses **Vercel Services (beta)** to define two services from the same repo:
+
+| Service | Root | Purpose |
+| --- | --- | --- |
+| `app` | `.` | React/Vite frontend |
+| `helpdesk-api` | `backend` | Express API |
+
+Top-level rewrites send `/api/(.*)` to the API service and everything else to the frontend. The API receives the original path, so its existing `/api/v1/...` routes work unchanged.
+
+### Steps
+
+1. In Vercel, import `https://github.com/Wiredbrat/ticket-management-`.
+2. In **Project Settings → Framework**, select **Services**. This is required; Vercel will not build `services` unless the framework is set to Services.
+3. Keep the default production branch `main`.
+4. Add project environment variables:
+
+| Variable | Value |
+| --- | --- |
+| `NODE_ENV` | `production` |
+| `MONGODB_URI` | Your MongoDB Atlas SRV URI |
+| `JWT_SECRET` | Long random string, 32+ characters |
+| `COOKIE_SECRET` | Another long random string |
+| `JWT_EXPIRES_IN` | `7d` |
+| `CLIENT_URL` | Your Vercel deployment URL, e.g. `https://ticket-management-abc.vercel.app` |
+| `VITE_API_URL` | `/api/v1` |
+| `VITE_USE_MOCKS` | `false` |
+| `RESEND_API_KEY` | Optional; leave empty to disable email |
+| `EMAIL_FROM` | Optional verified sender |
+| `ADMIN_NAME` | First admin name |
+| `ADMIN_EMAIL` | First admin email |
+| `ADMIN_PASSWORD` | First admin password, 8+ characters |
+
+Because Vite embeds `VITE_*` variables at build time, redeploy after changing them.
+
+5. Deploy. You should receive one URL, for example `https://ticket-management-abc.vercel.app`.
+6. Verify the API at `https://<your-project>.vercel.app/api/v1/health`.
+7. Create the first administrator. Vercel has no Render-style shell, so run the seed script locally against the same Atlas database:
+   ```bash
+   cd backend
+   npm install
+   cp .env.example .env
+   # put the production MONGODB_URI, ADMIN_NAME, ADMIN_EMAIL and ADMIN_PASSWORD in .env
+   npm run seed:admin
+   ```
+   Delete the temporary `.env` or keep it out of Git; `.gitignore` already excludes it. You can also use `vercel env pull .env.production.local` to pull the values instead of typing them.
+8. Open the Vercel URL and test registration, ticket creation and the admin flow.
+
+### Vercel notes
+
+- `VITE_API_URL=/api/v1` is intentional: the frontend calls the API on the same origin, and Vercel's rewrite forwards the request to the Express service.
+- Both the frontend and API share one domain, so cookies are first-party and no cross-site CORS configuration is needed. `CLIENT_URL` should still match the deployment origin.
+- The Express service is a Vercel Function using Fluid compute. In-memory rate-limit counters reset between instances; that is acceptable for this demo.
+- MongoDB must be hosted externally, normally MongoDB Atlas. Vercel does not provide a persistent MongoDB database.
+- Email remains optional. If Resend is not configured, notifications are skipped without failing requests.
+
+The rest of this guide describes the alternative setup with the API on Render and the frontend on a static host.
 
 ---
 
