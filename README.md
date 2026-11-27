@@ -237,16 +237,3 @@ Tests never touch production data. Email delivery is disabled while `NODE_ENV=te
 | --- | --- |
 | `VITE_API_URL` | Base API URL, e.g. `http://localhost:4000/api/v1` |
 | `VITE_USE_MOCKS` | `false` for the real API; `true` for local browser-only mock data |
-
----
-
-## Submission checklist
-
-- [x] Complete source code
-- [x] README with setup, technologies and implementation decisions
-- [x] API documentation and Postman collection
-- [x] Database design explanation
-- [x] Automated backend tests
-- [x] React frontend and production build
-- [x] GitHub repository URL — https://github.com/Wiredbrat/ticket-management-
-- [ ] Live deployment URLs — add after deployment
