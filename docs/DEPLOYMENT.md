@@ -75,6 +75,7 @@ Because Vite embeds `VITE_*` variables at build time, redeploy after changing th
 
 - `VITE_API_URL=/api/v1` is intentional: the frontend calls the API on the same origin, and Vercel's rewrite forwards the request to the Express service.
 - Both the frontend and API share one domain, so cookies are first-party and no cross-site CORS configuration is needed. `CLIENT_URL` should still match the deployment origin.
+- The frontend service includes an SPA fallback rewrite to `/index.html`. This is what makes refreshes on React Router paths such as `/dashboard` work; Vercel checks the filesystem first, so real assets in `dist/assets` are still served normally.
 - The Express service is a Vercel Function using Fluid compute. In-memory rate-limit counters reset between instances; that is acceptable for this demo.
 - MongoDB must be hosted externally, normally MongoDB Atlas. Vercel does not provide a persistent MongoDB database.
 - Email remains optional. If Resend is not configured, notifications are skipped without failing requests.
