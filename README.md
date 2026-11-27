@@ -3,7 +3,7 @@
 A full-stack mini helpdesk where **users** raise and track support tickets and **administrators** manage, prioritise, assign and resolve them. The project includes a production-style Express/MongoDB API, a React frontend, automated API tests, event-driven activity logging, optional email notifications via Resend, and deployment documentation.
 
 > **Live app:** _to be added after deployment_  
-> **API health check:** `GET https://<backend-host>/api/v1/health`  
+> **API health check:** `GET https://helpdesk-tms.vercel.app/api/v1/health`  
 > **GitHub repository:** https://github.com/Wiredbrat/ticket-management-
 
 ---
