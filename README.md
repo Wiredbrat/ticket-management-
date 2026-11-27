@@ -4,7 +4,7 @@ A full-stack mini helpdesk where **users** raise and track support tickets and *
 
 > **Live app:** _to be added after deployment_  
 > **API health check:** `GET https://<backend-host>/api/v1/health`  
-> **GitHub repository:** _to be added after the remote is created_
+> **GitHub repository:** https://github.com/Wiredbrat/ticket-management-
 
 ---
 
@@ -98,8 +98,8 @@ A full-stack mini helpdesk where **users** raise and track support tickets and *
 ### 1. Clone and install
 
 ```bash
-git clone <repository-url>
-cd <repository-folder>
+git clone https://github.com/Wiredbrat/ticket-management-.git
+cd ticket-management-
 
 npm install
 cd backend && npm install && cd ..
@@ -246,5 +246,5 @@ Tests never touch production data. Email delivery is disabled while `NODE_ENV=te
 - [x] Database design explanation
 - [x] Automated backend tests
 - [x] React frontend and production build
-- [ ] GitHub repository URL — add after remote creation
+- [x] GitHub repository URL — https://github.com/Wiredbrat/ticket-management-
 - [ ] Live deployment URLs — add after deployment
